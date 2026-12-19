@@ -28,6 +28,30 @@ Sample output from the test assets: [failing report](docs/sample/broken.md), [pa
 
 ![contact sheet of the passing sample](docs/sample/clean_sheet.png)
 
+## Examples
+
+`examples/` has four small `.blend` files, built by `examples/make_examples.py` from Blender primitives. Three have mistakes put in on purpose, one passes. All four were checked with the `game_prop` preset in Blender 5.0.1.
+
+![asset-check output for the four example files](docs/fail_pass_overview.png)
+
+| File | What is wrong | Result | Report |
+|---|---|---|---|
+| `crate_broken.blend` | Scale (1.0, 1.6, 0.8) set in Object mode and not applied. Three stray vertices. | FAIL: 2 fail, 1 warn | [md](examples/crate_broken.md) |
+| `lantern_broken.blend` | Roof part inside out (36 faces), one glass face flipped (4 edges). No UV map. | FAIL: 2 fail | [md](examples/lantern_broken.md) |
+| `sword_broken.blend` | 16,792 triangles against a budget of 10,000 (blade subdivided 24 times, 96x48 sphere as pommel). 4096 px texture. Three material slots. | FAIL: 3 fail | [md](examples/sword_broken.md) |
+| `crate_fixed.blend` | The crate with the scale applied and the stray vertices deleted. | PASS: 14 pass | [md](examples/crate_fixed.md) |
+
+The warning on the broken crate is a side effect: the stray vertices stretch the bounding box, so the origin is no longer at its bottom centre. Deleting them clears the warning too.
+
+The contact sheets do not show flipped normals, because Cycles renders both sides of a face. The report finds them, the picture does not.
+
+To build the files and run the checks again (about 15 seconds here):
+
+```
+python examples/make_examples.py     # .blend files, reports, contact sheets, examples/output.txt
+python examples/make_overview.py     # docs/fail_pass_overview.png (needs Pillow)
+```
+
 ## Use
 
 You need Blender. Download `asset_check.py` and the `presets` folder, or clone the repository.
@@ -185,6 +209,7 @@ blender -b 파일.blend --python asset_check.py -- --preset vrchat_prop_pc --rep
 - 검사 항목: 적용 안 된 스케일·회전, 논매니폴드, 떨어진 정점, 면적 0 면, n-gon, 뒤집힌 노멀, UV 없음·겹침, 트라이 수, 머티리얼 수, 텍스처 크기, 원점 위치, 바닥 접촉.
 - FAIL이 하나라도 있으면 FBX를 만들지 않습니다.
 - `.blend` 파일은 읽기만 하고 저장하지 않습니다.
+- `examples/`에 일부러 망가뜨린 파일 3개(크레이트·랜턴·검)와 통과하는 파일 1개, 그 검사 결과가 있습니다.
 - 결과는 JSON과 Markdown으로 나오고, `--contact-sheet`를 주면 4방향 렌더 한 장도 만듭니다.
 - 기준 숫자는 `presets/` 안의 JSON을 복사해서 프로젝트에 맞게 바꾸면 됩니다. VRChat 프리셋의 숫자는 공식 제한이 아니고, 아바타 전체 기준의 10%로 잡은 예산입니다.
 

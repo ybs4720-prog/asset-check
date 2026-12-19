@@ -1,0 +1,23 @@
+$ blender -b crate_broken.blend --python asset_check.py -- --preset game_prop
+asset-check: FAIL  crate_broken.blend  (2 fail, 1 warn, 11 pass)
+  [FAIL] unapplied_scale / Crate: scale is (1.0, 1.6, 0.8), expected (1, 1, 1).
+  [FAIL] loose_verts / Crate: 3 loose vertices (not connected to any edge)
+  [WARN] origin / Crate: origin is 0.0500 m from the bottom centre of the mesh (mode: bottom_center)
+exit code 1
+
+$ blender -b lantern_broken.blend --python asset_check.py -- --preset game_prop
+asset-check: FAIL  lantern_broken.blend  (2 fail, 0 warn, 10 pass)
+  [FAIL] flipped_normals / Lantern: 4 edges where neighbouring faces point opposite ways, 36 faces in closed parts that are inside out
+  [FAIL] uv_missing / Lantern: mesh has no UV map
+exit code 1
+
+$ blender -b sword_broken.blend --python asset_check.py -- --preset game_prop
+asset-check: FAIL  sword_broken.blend  (3 fail, 0 warn, 11 pass)
+  [FAIL] tri_count: 16792 triangles, budget is 10000
+  [FAIL] material_count / Sword: 3 material slots, limit is 2
+  [FAIL] texture_size: image 'T_Sword_Blade' is 4096x4096, limit is 2048 px
+exit code 1
+
+$ blender -b crate_fixed.blend --python asset_check.py -- --preset game_prop
+asset-check: PASS  crate_fixed.blend  (0 fail, 0 warn, 14 pass)
+exit code 0

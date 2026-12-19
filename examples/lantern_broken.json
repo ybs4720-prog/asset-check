@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "lantern_broken.blend",
+  "rules": "game-prop",
+  "pass": false,
+  "counts": {
+    "fail": 2,
+    "warn": 0,
+    "pass": 10,
+    "info": 1
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 144,
+    "materials": 1,
+    "textures": 0,
+    "per_object": [
+      {
+        "name": "Lantern",
+        "triangles": 144,
+        "vertices": 78,
+        "faces": 108,
+        "material_slots": 1,
+        "size_m": [
+          0.22,
+          0.22,
+          0.31
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "scale is applied"
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "rotation is applied"
+    },
+    {
+      "check": "non_manifold",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no non-manifold edges"
+    },
+    {
+      "check": "loose_verts",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no loose vertices"
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "0 n-gons",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "check": "flipped_normals",
+      "status": "FAIL",
+      "object": "Lantern",
+      "message": "4 edges where neighbouring faces point opposite ways, 36 faces in closed parts that are inside out",
+      "value": 40,
+      "elements": {
+        "winding_conflict_edges": [
+          72,
+          74,
+          76,
+          77
+        ],
+        "inside_out_faces": [
+          72,
+          105,
+          102,
+          99,
+          96,
+          93,
+          90,
+          87,
+          84,
+          81,
+          78,
+          80,
+          77,
+          76,
+          73,
+          106,
+          103,
+          100,
+          97,
+          94
+        ]
+      },
+      "fix": "Edit mode: select all, Mesh > Normals > Recalculate Outside (Shift+N)."
+    },
+    {
+      "check": "uv_missing",
+      "status": "FAIL",
+      "object": "Lantern",
+      "message": "mesh has no UV map",
+      "fix": "Edit mode: UV > Unwrap (or Smart UV Project)."
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "144 triangles (budget 10000)",
+      "value": 144,
+      "limit": 10000
+    },
+    {
+      "check": "material_count",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "1 material slots (limit 2)",
+      "value": 1,
+      "limit": 2
+    },
+    {
+      "check": "texture_size",
+      "status": "INFO",
+      "object": null,
+      "message": "no image textures in the checked materials"
+    },
+    {
+      "check": "origin",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "origin is 0.0000 m from the bottom centre of the mesh (mode: bottom_center)",
+      "value": 0.0,
+      "limit": 0.001
+    },
+    {
+      "check": "ground_contact",
+      "status": "PASS",
+      "object": null,
+      "message": "lowest point is on the ground (z = 0.0000)",
+      "value": 0.0,
+      "limit": 0.001
+    }
+  ],
+  "contact_sheet": "lantern_broken_sheet.png"
+}

@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "crate_broken.blend",
+  "rules": "game-prop",
+  "pass": false,
+  "counts": {
+    "fail": 2,
+    "warn": 1,
+    "pass": 11,
+    "info": 1
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 60,
+    "materials": 1,
+    "textures": 1,
+    "per_object": [
+      {
+        "name": "Crate",
+        "triangles": 60,
+        "vertices": 35,
+        "faces": 30,
+        "material_slots": 1,
+        "size_m": [
+          0.7,
+          0.96,
+          0.48
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "FAIL",
+      "object": "Crate",
+      "message": "scale is (1.0, 1.6, 0.8), expected (1, 1, 1).",
+      "value": [
+        1.0,
+        1.6,
+        0.8
+      ],
+      "fix": "Object mode: Ctrl+A > Scale."
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "rotation is applied"
+    },
+    {
+      "check": "non_manifold",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "no non-manifold edges"
+    },
+    {
+      "check": "loose_verts",
+      "status": "FAIL",
+      "object": "Crate",
+      "message": "3 loose vertices (not connected to any edge)",
+      "value": 3,
+      "elements": {
+        "verts": [
+          32,
+          33,
+          34
+        ]
+      },
+      "fix": "Edit mode: Mesh > Clean Up > Delete Loose."
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "0 n-gons",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "check": "flipped_normals",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "normals are consistent"
+    },
+    {
+      "check": "uv_missing",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "UV map 'UVMap'"
+    },
+    {
+      "check": "uv_missing",
+      "status": "INFO",
+      "object": "Crate",
+      "message": "24 of 30 faces have no area in UV space (fine for palette textures, otherwise unwrap them)",
+      "value": 24,
+      "elements": {
+        "faces": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "check": "uv_overlap",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "0.0% of faces overlap in UV space",
+      "value": 0.0,
+      "limit": 0.0
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "60 triangles (budget 10000)",
+      "value": 60,
+      "limit": 10000
+    },
+    {
+      "check": "material_count",
+      "status": "PASS",
+      "object": "Crate",
+      "message": "1 material slots (limit 2)",
+      "value": 1,
+      "limit": 2
+    },
+    {
+      "check": "texture_size",
+      "status": "PASS",
+      "object": null,
+      "message": "image 'T_Crate' is 512x512",
+      "value": [
+        512,
+        512
+      ],
+      "limit": 2048
+    },
+    {
+      "check": "origin",
+      "status": "WARN",
+      "object": "Crate",
+      "message": "origin is 0.0500 m from the bottom centre of the mesh (mode: bottom_center)",
+      "value": 0.05,
+      "limit": 0.001,
+      "fix": "Object > Set Origin, or move the mesh in Edit mode."
+    },
+    {
+      "check": "ground_contact",
+      "status": "PASS",
+      "object": null,
+      "message": "lowest point is on the ground (z = 0.0000)",
+      "value": 0.0,
+      "limit": 0.001
+    }
+  ],
+  "contact_sheet": "crate_broken_sheet.png"
+}
