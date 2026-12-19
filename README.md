@@ -43,7 +43,7 @@ Most of these mistakes do not show in a normal render: an unapplied scale looks 
 | `lantern_broken.blend` | Roof part inside out (36 faces), one glass face flipped (4 edges). No UV map. | FAIL: 2 fail | [md](examples/lantern_broken.md) |
 | `lantern_fixed.blend` | Normals recalculated (Recalculate Outside), UVs unwrapped with Smart UV Project. | PASS: 13 pass | [md](examples/lantern_fixed.md) |
 | `sword_broken.blend` | 16,792 triangles against a budget of 10,000 (blade subdivided 24 times, 96x48 sphere as pommel). 4096 px texture. Three material slots. | FAIL: 3 fail | [md](examples/sword_broken.md) |
-| `sword_fixed.blend` | Decimate (Collapse, ratio 0.2) to 3,358 triangles, leather slot merged into brass, texture 2048 px. | PASS: 14 pass | [md](examples/sword_fixed.md) |
+| `sword_fixed.blend` | Same shapes rebuilt at game density: the blade as one box with no cuts, 16-sided grip, 16x8 pommel (312 triangles). Grip moved to the brass slot, texture 2048 px. | PASS: 14 pass | [md](examples/sword_fixed.md) |
 
 The warning on the broken crate is a side effect: the stray vertices stretch the bounding box, so the origin is no longer at its bottom centre. Deleting them clears the warning too. The fixed lantern has 13 checks instead of 14 because it has no image texture to check.
 

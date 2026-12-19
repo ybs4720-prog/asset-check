@@ -21,7 +21,7 @@ Views: front, right (top row), back, three-quarter (bottom row).
 | ok | flipped_normals | Sword | normals are consistent |
 | ok | uv_missing | Sword | UV map 'UVMap' |
 | ok | uv_overlap | Sword | 0.0% of faces overlap in UV space |
-| ok | tri_count | (scene) | 3358 triangles (budget 10000) |
+| ok | tri_count | (scene) | 312 triangles (budget 10000) |
 | ok | material_count | Sword | 2 material slots (limit 2) |
 | ok | texture_size | (scene) | image 'T_Sword_Blade' is 2048x2048 |
 | ok | origin | Sword | origin is 0.0000 m from the bottom centre of the mesh (mode: bottom_center) |
@@ -29,8 +29,8 @@ Views: front, right (top row), back, three-quarter (bottom row).
 
 ## Stats
 
-1 object(s), 3358 triangles, 2 material(s), 1 texture(s)
+1 object(s), 312 triangles, 2 material(s), 1 texture(s)
 
 | Object | Triangles | Vertices | Material slots | Size (m) |
 |---|---|---|---|---|
-| Sword | 3358 | 1687 | 2 | 0.2 x 0.056 x 1 |
+| Sword | 312 | 164 | 2 | 0.2 x 0.056 x 1 |

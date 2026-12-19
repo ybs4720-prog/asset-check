@@ -10,7 +10,7 @@ Six files are written into examples/:
     sword_broken.blend    over the triangle budget, 4096 px texture, three materials
     crate_fixed.blend     the crate: scale applied, loose vertices deleted
     lantern_fixed.blend   the lantern: normals recalculated, UVs unwrapped
-    sword_fixed.blend     the sword: decimated, two materials, 2048 px texture
+    sword_fixed.blend     the sword rebuilt at game density, two materials, 2048 px texture
 
 Each one is checked with the game_prop preset. The JSON report, the Markdown
 report and a four-view contact sheet go next to the .blend file.
@@ -152,38 +152,44 @@ def build(out_dir):
         bpy.ops.object.mode_set(mode="OBJECT")
 
     # sword ------------------------------------------------------------------
-    def sword_object():
-        """The broken sword: 16,792 triangles, three material slots, 4096 px texture."""
+    def sword_object(fixed=False):
+        """Blade, guard, grip and pommel.
+        Broken: blade subdivided 24 times, 64-sided grip, 96x48 pommel (16,792 triangles),
+        a separate leather slot for the grip (three slots), 4096 px texture.
+        Fixed: the same shapes at game density (one box for the blade, 16-sided grip,
+        16x8 pommel), the grip in the brass slot (two slots), 2048 px texture."""
         bm = bmesh.new()
         bm.loops.layers.uv.new("UVMap")
-        # blade: thin box, subdivided far more than it needs
         blade = new_part(bm, bmesh.ops.create_cube, size=1.0,
                          matrix=Matrix.Translation((0, 0, 0.62)) @ Matrix.Diagonal((0.05, 0.008, 0.76, 1)))
-        edges = list({e for f in blade for e in f.edges})
-        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=24, use_grid_fill=True)
-        blade = [f for f in bm.faces if f.calc_center_median().z > 0.235]
+        if not fixed:                                       # subdivided far more than it needs
+            edges = list({e for f in blade for e in f.edges})
+            bmesh.ops.subdivide_edges(bm, edges=edges, cuts=24, use_grid_fill=True)
+            blade = [f for f in bm.faces if f.calc_center_median().z > 0.235]
         guard = new_part(bm, bmesh.ops.create_cube, size=1.0,
                          matrix=Matrix.Translation((0, 0, 0.22)) @ Matrix.Diagonal((0.20, 0.03, 0.03, 1)))
-        grip = new_part(bm, bmesh.ops.create_cone, cap_ends=True, cap_tris=True, segments=64,
-                        radius1=0.016, radius2=0.016, depth=0.15, matrix=Matrix.Translation((0, 0, 0.13)))
-        pommel = new_part(bm, bmesh.ops.create_uvsphere, u_segments=96, v_segments=48, radius=0.028,
+        grip = new_part(bm, bmesh.ops.create_cone, cap_ends=True, cap_tris=True,
+                        segments=16 if fixed else 64, radius1=0.016, radius2=0.016, depth=0.15,
+                        matrix=Matrix.Translation((0, 0, 0.13)))
+        pommel = new_part(bm, bmesh.ops.create_uvsphere, u_segments=16 if fixed else 96,
+                          v_segments=8 if fixed else 48, radius=0.028,
                           matrix=Matrix.Translation((0, 0, 0.028)))
         fit_uvs(bm, blade, 0.0, 0.0, 0.5, 1.0)
         fit_uvs(bm, guard, 0.5, 0.75, 1.0, 1.0)
         fit_uvs(bm, grip, 0.5, 0.25, 1.0, 0.75)
         fit_uvs(bm, pommel, 0.5, 0.0, 1.0, 0.25)
-        for f in guard:
+        for f in guard + pommel:
             f.material_index = 1
         for f in grip:
-            f.material_index = 2
-        for f in pommel:
-            f.material_index = 1
+            f.material_index = 1 if fixed else 2
         obj = add_object("Sword", bm)
-        big = bpy.data.images.new("T_Sword_Blade", 4096, 4096, alpha=False)
-        big.generated_type = "UV_GRID"                      # 4096 px, limit is 2048
-        obj.data.materials.append(material("M_Blade", (0.7, 0.7, 0.72, 1), big))
+        size = 2048 if fixed else 4096                      # limit is 2048
+        tex = bpy.data.images.new("T_Sword_Blade", size, size, alpha=False)
+        tex.generated_type = "UV_GRID"
+        obj.data.materials.append(material("M_Blade", (0.7, 0.7, 0.72, 1), tex))
         obj.data.materials.append(material("M_Brass", (0.75, 0.55, 0.2, 1)))
-        obj.data.materials.append(material("M_Leather", (0.25, 0.12, 0.06, 1)))
+        if not fixed:
+            obj.data.materials.append(material("M_Leather", (0.25, 0.12, 0.06, 1)))
         return obj
 
     def make_sword_broken():
@@ -192,22 +198,7 @@ def build(out_dir):
 
     def make_sword_fixed():
         reset()
-        obj = sword_object()                                # the same broken sword ...
-        me = obj.data
-        for poly in me.polygons:                            # grip: leather slot -> brass slot
-            if poly.material_index == 2:
-                poly.material_index = 1
-        me.materials.pop(index=2)                           # two material slots left
-        dec = obj.modifiers.new("Decimate", "DECIMATE")     # Decimate (Collapse) to 20%, then apply
-        dec.ratio = 0.2
-        bpy.context.view_layer.update()
-        new_me = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-        obj.modifiers.remove(dec)
-        obj.data = new_me
-        bpy.data.meshes.remove(me)
-        img = bpy.data.images["T_Sword_Blade"]              # texture down to 2048 px
-        img.generated_width = 2048
-        img.generated_height = 2048
+        sword_object(fixed=True)
 
     builders = {"crate_broken": make_crate_broken, "lantern_broken": make_lantern_broken,
                 "sword_broken": make_sword_broken, "crate_fixed": make_crate_fixed,
