@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "sword_fixed.blend",
+  "rules": "game-prop",
+  "pass": true,
+  "counts": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 14,
+    "info": 0
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 3358,
+    "materials": 2,
+    "textures": 1,
+    "per_object": [
+      {
+        "name": "Sword",
+        "triangles": 3358,
+        "vertices": 1687,
+        "faces": 2705,
+        "material_slots": 2,
+        "size_m": [
+          0.2,
+          0.056,
+          1.0
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "scale is applied"
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "rotation is applied"
+    },
+    {
+      "check": "non_manifold",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "no non-manifold edges"
+    },
+    {
+      "check": "loose_verts",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "no loose vertices"
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "0 n-gons",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "check": "flipped_normals",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "normals are consistent"
+    },
+    {
+      "check": "uv_missing",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "UV map 'UVMap'"
+    },
+    {
+      "check": "uv_overlap",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "0.0% of faces overlap in UV space",
+      "value": 0.0,
+      "limit": 0.0
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "3358 triangles (budget 10000)",
+      "value": 3358,
+      "limit": 10000
+    },
+    {
+      "check": "material_count",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "2 material slots (limit 2)",
+      "value": 2,
+      "limit": 2
+    },
+    {
+      "check": "texture_size",
+      "status": "PASS",
+      "object": null,
+      "message": "image 'T_Sword_Blade' is 2048x2048",
+      "value": [
+        2048,
+        2048
+      ],
+      "limit": 2048
+    },
+    {
+      "check": "origin",
+      "status": "PASS",
+      "object": "Sword",
+      "message": "origin is 0.0000 m from the bottom centre of the mesh (mode: bottom_center)",
+      "value": 1e-05,
+      "limit": 0.001
+    },
+    {
+      "check": "ground_contact",
+      "status": "PASS",
+      "object": null,
+      "message": "lowest point is on the ground (z = 0.0000)",
+      "value": 0.0,
+      "limit": 0.001
+    }
+  ],
+  "contact_sheet": "sword_fixed_sheet.png"
+}

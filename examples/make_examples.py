@@ -3,12 +3,14 @@
     python examples/make_examples.py            # build the .blend files, then check them
     BLENDER=/path/to/blender python examples/make_examples.py
 
-Four files are written into examples/:
+Six files are written into examples/:
 
     crate_broken.blend    scale not applied, loose vertices
     lantern_broken.blend  flipped normals, no UV map
     sword_broken.blend    over the triangle budget, 4096 px texture, three materials
-    crate_fixed.blend     the crate with both mistakes fixed
+    crate_fixed.blend     the crate: scale applied, loose vertices deleted
+    lantern_fixed.blend   the lantern: normals recalculated, UVs unwrapped
+    sword_fixed.blend     the sword: decimated, two materials, 2048 px texture
 
 Each one is checked with the game_prop preset. The JSON report, the Markdown
 report and a four-view contact sheet go next to the .blend file.
@@ -22,7 +24,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-EXAMPLES = ["crate_broken", "lantern_broken", "sword_broken", "crate_fixed"]
+EXAMPLES = ["crate_broken", "lantern_broken", "sword_broken",
+            "crate_fixed", "lantern_fixed", "sword_fixed"]
 
 
 # ---------------------------------------------------------------------------
@@ -111,8 +114,8 @@ def build(out_dir):
         obj.data.materials.append(crate_material())
 
     # lantern ----------------------------------------------------------------
-    def make_lantern_broken():
-        reset()
+    def lantern_bmesh():
+        """Base plate, glass and roof, with the roof inside out and one glass face flipped."""
         bm = bmesh.new()                                    # no UV layer at all
         parts = []
         for r1, r2, depth, z in ((0.10, 0.10, 0.03, 0.015),   # base plate
@@ -125,12 +128,32 @@ def build(out_dir):
         bmesh.ops.reverse_faces(bm, faces=parts[2])        # roof turned inside out
         side = max(parts[1], key=lambda f: f.calc_center_median().x)
         side.normal_flip()                                  # one glass face flipped
+        return bm
+
+    def lantern_material():
+        return material("M_Lantern", (0.15, 0.15, 0.17, 1))
+
+    def make_lantern_broken():
+        reset()
+        obj = add_object("Lantern", lantern_bmesh())
+        obj.data.materials.append(lantern_material())
+
+    def make_lantern_fixed():
+        reset()
+        bm = lantern_bmesh()                                # the same broken mesh ...
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))   # ... Mesh > Normals > Recalculate Outside
         obj = add_object("Lantern", bm)
-        obj.data.materials.append(material("M_Lantern", (0.15, 0.15, 0.17, 1)))
+        obj.data.materials.append(lantern_material())
+        bpy.context.view_layer.objects.active = obj
+        obj.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")                # UV > Smart UV Project
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.02)
+        bpy.ops.object.mode_set(mode="OBJECT")
 
     # sword ------------------------------------------------------------------
-    def make_sword_broken():
-        reset()
+    def sword_object():
+        """The broken sword: 16,792 triangles, three material slots, 4096 px texture."""
         bm = bmesh.new()
         bm.loops.layers.uv.new("UVMap")
         # blade: thin box, subdivided far more than it needs
@@ -161,9 +184,34 @@ def build(out_dir):
         obj.data.materials.append(material("M_Blade", (0.7, 0.7, 0.72, 1), big))
         obj.data.materials.append(material("M_Brass", (0.75, 0.55, 0.2, 1)))
         obj.data.materials.append(material("M_Leather", (0.25, 0.12, 0.06, 1)))
+        return obj
+
+    def make_sword_broken():
+        reset()
+        sword_object()
+
+    def make_sword_fixed():
+        reset()
+        obj = sword_object()                                # the same broken sword ...
+        me = obj.data
+        for poly in me.polygons:                            # grip: leather slot -> brass slot
+            if poly.material_index == 2:
+                poly.material_index = 1
+        me.materials.pop(index=2)                           # two material slots left
+        dec = obj.modifiers.new("Decimate", "DECIMATE")     # Decimate (Collapse) to 20%, then apply
+        dec.ratio = 0.2
+        bpy.context.view_layer.update()
+        new_me = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        obj.modifiers.remove(dec)
+        obj.data = new_me
+        bpy.data.meshes.remove(me)
+        img = bpy.data.images["T_Sword_Blade"]              # texture down to 2048 px
+        img.generated_width = 2048
+        img.generated_height = 2048
 
     builders = {"crate_broken": make_crate_broken, "lantern_broken": make_lantern_broken,
-                "sword_broken": make_sword_broken, "crate_fixed": make_crate_fixed}
+                "sword_broken": make_sword_broken, "crate_fixed": make_crate_fixed,
+                "lantern_fixed": make_lantern_fixed, "sword_fixed": make_sword_fixed}
     for name in EXAMPLES:
         builders[name]()
         bpy.context.preferences.filepaths.save_version = 0   # no .blend1 backups

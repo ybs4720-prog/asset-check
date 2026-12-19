@@ -21,3 +21,11 @@ exit code 1
 $ blender -b crate_fixed.blend --python asset_check.py -- --preset game_prop
 asset-check: PASS  crate_fixed.blend  (0 fail, 0 warn, 14 pass)
 exit code 0
+
+$ blender -b lantern_fixed.blend --python asset_check.py -- --preset game_prop
+asset-check: PASS  lantern_fixed.blend  (0 fail, 0 warn, 13 pass)
+exit code 0
+
+$ blender -b sword_fixed.blend --python asset_check.py -- --preset game_prop
+asset-check: PASS  sword_fixed.blend  (0 fail, 0 warn, 14 pass)
+exit code 0

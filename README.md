@@ -30,26 +30,33 @@ Sample output from the test assets: [failing report](docs/sample/broken.md), [pa
 
 ## Examples
 
-`examples/` has four small `.blend` files, built by `examples/make_examples.py` from Blender primitives. Three have mistakes put in on purpose, one passes. All four were checked with the `game_prop` preset in Blender 5.0.1.
+`examples/` has six small `.blend` files, built by `examples/make_examples.py` from Blender primitives: three with mistakes put in on purpose, and the same three with only those mistakes fixed. All six were checked with the `game_prop` preset in Blender 5.0.1.
 
-![asset-check output for the four example files](docs/fail_pass_overview.png)
+Most of these mistakes do not show in a normal render: an unapplied scale looks the same as an applied one, and a renderer that draws both sides of a face hides flipped normals. The picture below renders each pair from the same camera in Workbench and draws the problem on top: bounding box, object scale and loose vertices for the crate; face orientation (blue out, red in) and a UV checker texture for the lantern; every edge, one colour per material slot and the texture size for the sword. The line under each picture is the asset-check result for that file.
+
+![before and after: crate, lantern, sword](docs/before_after_all.png)
 
 | File | What is wrong | Result | Report |
 |---|---|---|---|
 | `crate_broken.blend` | Scale (1.0, 1.6, 0.8) set in Object mode and not applied. Three stray vertices. | FAIL: 2 fail, 1 warn | [md](examples/crate_broken.md) |
+| `crate_fixed.blend` | Scale applied, stray vertices deleted. | PASS: 14 pass | [md](examples/crate_fixed.md) |
 | `lantern_broken.blend` | Roof part inside out (36 faces), one glass face flipped (4 edges). No UV map. | FAIL: 2 fail | [md](examples/lantern_broken.md) |
+| `lantern_fixed.blend` | Normals recalculated (Recalculate Outside), UVs unwrapped with Smart UV Project. | PASS: 13 pass | [md](examples/lantern_fixed.md) |
 | `sword_broken.blend` | 16,792 triangles against a budget of 10,000 (blade subdivided 24 times, 96x48 sphere as pommel). 4096 px texture. Three material slots. | FAIL: 3 fail | [md](examples/sword_broken.md) |
-| `crate_fixed.blend` | The crate with the scale applied and the stray vertices deleted. | PASS: 14 pass | [md](examples/crate_fixed.md) |
+| `sword_fixed.blend` | Decimate (Collapse, ratio 0.2) to 3,358 triangles, leather slot merged into brass, texture 2048 px. | PASS: 14 pass | [md](examples/sword_fixed.md) |
 
-The warning on the broken crate is a side effect: the stray vertices stretch the bounding box, so the origin is no longer at its bottom centre. Deleting them clears the warning too.
+The warning on the broken crate is a side effect: the stray vertices stretch the bounding box, so the origin is no longer at its bottom centre. Deleting them clears the warning too. The fixed lantern has 13 checks instead of 14 because it has no image texture to check.
 
-The contact sheets do not show flipped normals, because Cycles renders both sides of a face. The report finds them, the picture does not.
+The text output of all six runs:
+
+![asset-check output for the six example files](docs/fail_pass_overview.png)
 
 To build the files and run the checks again (about 15 seconds here):
 
 ```
-python examples/make_examples.py     # .blend files, reports, contact sheets, examples/output.txt
-python examples/make_overview.py     # docs/fail_pass_overview.png (needs Pillow)
+python examples/make_examples.py       # .blend files, reports, contact sheets, examples/output.txt
+python examples/make_overview.py       # docs/fail_pass_overview.png (needs Pillow)
+python examples/make_before_after.py   # docs/before_after_*.png (needs Pillow)
 ```
 
 ## Use

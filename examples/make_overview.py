@@ -27,6 +27,8 @@ WIDTH = PAD * 3 + THUMB + TEXT_W
 
 NOTES = {
     "crate_fixed": "# the same crate: scale applied (Ctrl+A > Scale), loose vertices deleted",
+    "lantern_fixed": "# the same lantern: Mesh > Normals > Recalculate Outside, UV > Smart UV Project",
+    "sword_fixed": "# the same sword: Decimate (Collapse 0.2), leather slot merged into brass, texture 2048 px",
 }
 
 

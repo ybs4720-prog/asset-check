@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "lantern_fixed.blend",
+  "rules": "game-prop",
+  "pass": true,
+  "counts": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 13,
+    "info": 1
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 144,
+    "materials": 1,
+    "textures": 0,
+    "per_object": [
+      {
+        "name": "Lantern",
+        "triangles": 144,
+        "vertices": 78,
+        "faces": 108,
+        "material_slots": 1,
+        "size_m": [
+          0.22,
+          0.22,
+          0.31
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "scale is applied"
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "rotation is applied"
+    },
+    {
+      "check": "non_manifold",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no non-manifold edges"
+    },
+    {
+      "check": "loose_verts",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no loose vertices"
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "0 n-gons",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "check": "flipped_normals",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "normals are consistent"
+    },
+    {
+      "check": "uv_missing",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "UV map 'UVMap'"
+    },
+    {
+      "check": "uv_overlap",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "0.0% of faces overlap in UV space",
+      "value": 0.0,
+      "limit": 0.0
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "144 triangles (budget 10000)",
+      "value": 144,
+      "limit": 10000
+    },
+    {
+      "check": "material_count",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "1 material slots (limit 2)",
+      "value": 1,
+      "limit": 2
+    },
+    {
+      "check": "texture_size",
+      "status": "INFO",
+      "object": null,
+      "message": "no image textures in the checked materials"
+    },
+    {
+      "check": "origin",
+      "status": "PASS",
+      "object": "Lantern",
+      "message": "origin is 0.0000 m from the bottom centre of the mesh (mode: bottom_center)",
+      "value": 0.0,
+      "limit": 0.001
+    },
+    {
+      "check": "ground_contact",
+      "status": "PASS",
+      "object": null,
+      "message": "lowest point is on the ground (z = 0.0000)",
+      "value": 0.0,
+      "limit": 0.001
+    }
+  ],
+  "contact_sheet": "lantern_fixed_sheet.png"
+}
