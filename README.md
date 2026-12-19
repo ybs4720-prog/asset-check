@@ -156,7 +156,7 @@ This needs Python 3.8+ and Blender (on `PATH`, in a usual install folder, or set
 - 55 unit tests inside Blender, with a passing case and a failing case for each check, built from generated meshes. One of them compares the UV overlap result with Blender's own UV > Select Overlap.
 - An end-to-end run on two generated `.blend` files (a clean mallet and the same mallet with mistakes): exit codes, reports, the FBX is written for the clean one and not for the broken one, the contact sheet exists, and the `.blend` files are byte-identical afterwards.
 
-Tested with Blender 5.0.1 on Windows.
+Tested with Blender 5.0.1 on Windows, and with Blender 4.2.23, 4.5.18 and 5.0.1 on Linux through GitHub Actions (`.github/workflows/test.yml`).
 
 ## Limits
 
