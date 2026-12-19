@@ -1,0 +1,11 @@
+{
+  "_comment": "Hand-held prop attached to a VRChat avatar, PC. These numbers are a budget chosen for this preset, not official per-prop limits: VRChat ranks the whole avatar (PC: 32,000 triangles for Excellent, 70,000 for Good/Medium/Poor; 4/8/16/32 material slots). The triangle budget here is 10% of those avatar-wide numbers. Source: https://creators.vrchat.com/avatars/avatar-performance-ranking-system/ (read 2026-12-19). Edit to taste.",
+  "name": "vrchat-prop-pc",
+  "checks": {
+    "tri_count": {"level": "fail", "max": 7000, "warn_above": 3200, "scope": "scene"},
+    "material_count": {"level": "fail", "max": 2, "scope": "scene"},
+    "texture_size": {"level": "fail", "max_px": 2048, "power_of_two": "warn"},
+    "origin": {"level": "warn", "mode": "inside_bounds", "tolerance": 0.001},
+    "ground_contact": {"level": "off"}
+  }
+}

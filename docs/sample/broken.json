@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "mallet_broken.blend",
+  "rules": "vrchat-prop-pc",
+  "pass": false,
+  "counts": {
+    "fail": 6,
+    "warn": 2,
+    "pass": 5,
+    "info": 1
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 70,
+    "materials": 3,
+    "textures": 1,
+    "per_object": [
+      {
+        "name": "Mallet",
+        "triangles": 70,
+        "vertices": 41,
+        "faces": 23,
+        "material_slots": 3,
+        "size_m": [
+          0.231,
+          0.1689,
+          0.4875
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "FAIL",
+      "object": "Mallet",
+      "message": "scale is (1.3, 1.3, 1.3), expected (1, 1, 1).",
+      "value": [
+        1.3,
+        1.3,
+        1.3
+      ],
+      "fix": "Object mode: Ctrl+A > Scale."
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "FAIL",
+      "object": "Mallet",
+      "message": "object is rotated by 20.00 deg, expected 0",
+      "value": 20.0,
+      "fix": "Object mode: Ctrl+A > Rotation."
+    },
+    {
+      "check": "non_manifold",
+      "status": "WARN",
+      "object": "Mallet",
+      "message": "4 open boundary edges",
+      "value": 4,
+      "elements": {
+        "boundary_edges": [
+          11,
+          23,
+          35,
+          47
+        ]
+      },
+      "fix": "Edit mode: Select > Select All by Trait > Non Manifold, then fill or delete."
+    },
+    {
+      "check": "loose_verts",
+      "status": "FAIL",
+      "object": "Mallet",
+      "message": "1 loose vertex (not connected to any edge)",
+      "value": 1,
+      "elements": {
+        "verts": [
+          40
+        ]
+      },
+      "fix": "Edit mode: Mesh > Clean Up > Delete Loose."
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "WARN",
+      "object": "Mallet",
+      "message": "2 faces have more than 4 sides (allowed: 0)",
+      "value": 2,
+      "limit": 0,
+      "elements": {
+        "faces": [
+          18,
+          22
+        ]
+      },
+      "fix": "Edit mode: Select > Select All by Trait > Faces by Sides (> 4), then triangulate or cut."
+    },
+    {
+      "check": "flipped_normals",
+      "status": "FAIL",
+      "object": "Mallet",
+      "message": "3 edges where neighbouring faces point opposite ways",
+      "value": 3,
+      "elements": {
+        "winding_conflict_edges": [
+          19,
+          27,
+          31
+        ]
+      },
+      "fix": "Edit mode: select all, Mesh > Normals > Recalculate Outside (Shift+N)."
+    },
+    {
+      "check": "flipped_normals",
+      "status": "INFO",
+      "object": "Mallet",
+      "message": "1 open mesh part(s): direction cannot be judged automatically, check with the Face Orientation overlay"
+    },
+    {
+      "check": "uv_missing",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "UV map 'UVMap'"
+    },
+    {
+      "check": "uv_overlap",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "0.0% of faces overlap in UV space",
+      "value": 0.0,
+      "limit": 0.0
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "70 triangles (budget 7000)",
+      "value": 70,
+      "limit": 7000
+    },
+    {
+      "check": "material_count",
+      "status": "FAIL",
+      "object": null,
+      "message": "3 materials, limit is 2",
+      "value": 3,
+      "limit": 2,
+      "fix": "Merge materials into one atlas, remove unused slots."
+    },
+    {
+      "check": "texture_size",
+      "status": "FAIL",
+      "object": null,
+      "message": "image 'T_Mallet' is 4096x4096, limit is 2048 px",
+      "value": [
+        4096,
+        4096
+      ],
+      "limit": 2048,
+      "fix": "Resize the image, or pick a power-of-two size."
+    },
+    {
+      "check": "origin",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "origin is inside the mesh bounding box (mode: inside_bounds)",
+      "limit": 0.001
+    }
+  ],
+  "fbx": "skipped, checks did not pass",
+  "contact_sheet": "broken_sheet.png"
+}

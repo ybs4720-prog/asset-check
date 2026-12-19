@@ -1,0 +1,33 @@
+{
+  "_comment": "Generic static prop that stands on the ground. Same values as the built-in defaults, written out so you can copy and edit them.",
+  "name": "game-prop",
+  "objects": {"include_hidden": false, "name_regex": null},
+  "checks": {
+    "unapplied_scale": {"level": "fail", "tolerance": 0.0001},
+    "unapplied_rotation": {"level": "fail", "tolerance_deg": 0.01},
+    "non_manifold": {"level": "warn", "allow_boundary": false},
+    "loose_verts": {"level": "fail"},
+    "zero_area_faces": {"level": "warn", "min_area": 1e-10},
+    "ngons": {"level": "warn", "max": 0},
+    "flipped_normals": {"level": "fail"},
+    "uv_missing": {"level": "fail"},
+    "uv_overlap": {"level": "warn", "tolerance": 0.00001, "max_percent": 0.0, "max_tris": 200000},
+    "tri_count": {"level": "fail", "max": 10000, "warn_above": null, "scope": "scene"},
+    "material_count": {"level": "fail", "max": 2, "scope": "object", "require_material": true},
+    "texture_size": {"level": "fail", "max_px": 2048, "power_of_two": "warn"},
+    "origin": {"level": "warn", "mode": "bottom_center", "tolerance": 0.001},
+    "ground_contact": {"level": "warn", "ground_z": 0.0, "tolerance": 0.001}
+  },
+  "fbx": {
+    "object_types": ["MESH"],
+    "apply_scale_options": "FBX_SCALE_ALL",
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "bake_space_transform": true,
+    "use_mesh_modifiers": true,
+    "mesh_smooth_type": "FACE",
+    "add_leaf_bones": false,
+    "path_mode": "AUTO",
+    "embed_textures": false
+  }
+}

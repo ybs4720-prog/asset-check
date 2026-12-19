@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "tool": "asset-check 0.1.0",
+  "blender": "5.0.1",
+  "file": "mallet_clean.blend",
+  "rules": "vrchat-prop-pc",
+  "pass": true,
+  "counts": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 13,
+    "info": 0
+  },
+  "stats": {
+    "objects": 1,
+    "triangles": 76,
+    "materials": 1,
+    "textures": 1,
+    "per_object": [
+      {
+        "name": "Mallet",
+        "triangles": 76,
+        "vertices": 42,
+        "faces": 54,
+        "material_slots": 1,
+        "size_m": [
+          0.16,
+          0.08,
+          0.375
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "check": "unapplied_scale",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "scale is applied"
+    },
+    {
+      "check": "unapplied_rotation",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "rotation is applied"
+    },
+    {
+      "check": "non_manifold",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "no non-manifold edges"
+    },
+    {
+      "check": "loose_verts",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "no loose vertices"
+    },
+    {
+      "check": "zero_area_faces",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "no zero-area faces"
+    },
+    {
+      "check": "ngons",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "0 n-gons",
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "check": "flipped_normals",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "normals are consistent"
+    },
+    {
+      "check": "uv_missing",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "UV map 'UVMap'"
+    },
+    {
+      "check": "uv_overlap",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "0.0% of faces overlap in UV space",
+      "value": 0.0,
+      "limit": 0.0
+    },
+    {
+      "check": "tri_count",
+      "status": "PASS",
+      "object": null,
+      "message": "76 triangles (budget 7000)",
+      "value": 76,
+      "limit": 7000
+    },
+    {
+      "check": "material_count",
+      "status": "PASS",
+      "object": null,
+      "message": "1 materials (limit 2)",
+      "value": 1,
+      "limit": 2
+    },
+    {
+      "check": "texture_size",
+      "status": "PASS",
+      "object": null,
+      "message": "image 'T_Mallet' is 512x512",
+      "value": [
+        512,
+        512
+      ],
+      "limit": 2048
+    },
+    {
+      "check": "origin",
+      "status": "PASS",
+      "object": "Mallet",
+      "message": "origin is inside the mesh bounding box (mode: inside_bounds)",
+      "limit": 0.001
+    }
+  ],
+  "fbx": "written (clean.fbx)",
+  "contact_sheet": "clean_sheet.png"
+}
